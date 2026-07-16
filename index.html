@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>WeatherSphere</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- ChartJS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+    <div class="background"></div>
+
+    <!-- Floating Circles -->
+    <div class="circle c1"></div>
+    <div class="circle c2"></div>
+    <div class="circle c3"></div>
+
+    <!-- Navbar -->
+
+    <nav>
+
+        <div class="logo">
+            <i class="fa-solid fa-cloud-sun"></i>
+            WeatherSphere
+        </div>
+
+        <button id="themeBtn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+
+    </nav>
+
+    <!-- Main Container -->
+
+    <div class="container">
+
+        <!-- Search -->
+
+        <div class="searchBox glass">
+
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Search any city around the globe...">
+
+            <button id="searchBtn">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button id="locationBtn">
+                <i class="fa-solid fa-location-crosshairs"></i>
+            </button>
+
+        </div>
+
+        <!-- Current Weather -->
+
+        <section class="glass currentWeather">
+
+            <div class="left">
+
+                <h1 id="cityName">
+                    New Delhi
+                </h1>
+
+                <h3 id="country">
+                    India
+                </h3>
+
+                <div class="temperature">
+
+                    <img
+                        id="weatherIcon"
+                        src=""
+                        alt="">
+
+                    <h2 id="temp">
+                        29°
+                    </h2>
+
+                </div>
+
+                <p id="description">
+                    Clear Sky
+                </p>
+
+                <h4 id="feelsLike">
+                    Feels Like 31°C
+                </h4>
+
+            </div>
+
+            <div class="right">
+
+                <div class="weatherGrid">
+
+                    <div class="card">
+                        <i class="fa-solid fa-droplet"></i>
+                        <h4>Humidity</h4>
+                        <p id="humidity">60%</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-wind"></i>
+                        <h4>Wind</h4>
+                        <p id="wind">15 km/h</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        <h4>Pressure</h4>
+                        <p id="pressure">1013 hPa</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-eye"></i>
+                        <h4>Visibility</h4>
+                        <p id="visibility">10 km</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-temperature-half"></i>
+                        <h4>Feels Like</h4>
+                        <p id="feels">31°C</p>
+                    </div>
+
+                    <div class="card">
+                        <i class="fa-solid fa-cloud"></i>
+                        <h4>Clouds</h4>
+                        <p id="clouds">20%</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Air Quality -->
+
+        <section class="glass airQuality">
+
+            <h2>Air Quality</h2>
+
+            <div class="aqiBox">
+
+                <h1 id="aqi">
+                    Good
+                </h1>
+
+                <div class="progress">
+
+                    <div id="aqiProgress"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Hourly Forecast -->
+
+        <section class="glass">
+
+            <h2>
+                Hourly Forecast
+            </h2>
+
+            <div
+                class="hourlyContainer"
+                id="hourlyForecast">
+
+            </div>
+
+        </section>
+
+        <!-- 7 Day Forecast -->
+
+        <section class="glass">
+
+            <h2>
+
+                Next 7 Days
+
+            </h2>
+
+            <div
+                class="forecastContainer"
+                id="forecast">
+
+            </div>
+
+        </section>
+
+        <!-- Sun Details -->
+
+        <section class="glass sunSection">
+
+            <div class="sunCard">
+
+                <i class="fa-solid fa-sun"></i>
+
+                <h3>Sunrise</h3>
+
+                <p id="sunrise">
+
+                    6:10 AM
+
+                </p>
+
+            </div>
+
+            <div class="sunCard">
+
+                <i class="fa-solid fa-moon"></i>
+
+                <h3>Sunset</h3>
+
+                <p id="sunset">
+
+                    6:52 PM
+
+                </p>
+
+            </div>
+
+            <div class="sunCard">
+
+                <i class="fa-solid fa-water"></i>
+
+                <h3>Humidity</h3>
+
+                <p id="humidity2">
+
+                    72%
+
+                </p>
+
+            </div>
+
+            <div class="sunCard">
+
+                <i class="fa-solid fa-wind"></i>
+
+                <h3>Wind Speed</h3>
+
+                <p id="wind2">
+
+                    18 km/h
+
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- Loader -->
+
+        <div class="loader" id="loader">
+
+            <div class="spinner"></div>
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        Made  by Astitva
+
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
